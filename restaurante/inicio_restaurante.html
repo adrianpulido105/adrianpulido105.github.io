@@ -2,32 +2,39 @@
 <html lang="es">
 <head>
 	<meta charset="UTF-8">
+	<meta name="author" content="Adrián Pulido Párraga">
+	<meta name="description" content="Página principal del restaurante Delicias Pulido">
+	<meta name="keywords" content="restaurante, Delicias Pulido, menú, horario, reserva">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Delicias Pulido</title>
 	<link rel="icon" type="image/png" href="fotos/deliciaspulido.png">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
 </head>
-<body>
-	<header>
+<body class="pagina-restaurante">
+	<header class="cabecera cabecera-restaurante">
 		<h1>Delicias Pulido</h1>
 		<p>Comida casera hecha con ingredientes frescos</p>
 	</header>
+	<nav class="navegacion navegacion-restaurante" aria-label="Menú del restaurante"><a href="horario.html">Horario</a> | <a href="index.html">Página principal actual</a></nav>
 
-	<main>
-		<section>
+	<main class="contenido contenido-restaurante">
+		<section class="tarjeta-restaurante">
 			<h2>Bienvenidos</h2>
-			<img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="Comedor acogedor del restaurante">
+			<img class="imagen-restaurante" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="Comedor acogedor del restaurante">
 			<p>En nuestro restaurante encontrarás platos deliciosos para disfrutar en familia y con amigos.</p>
 		</section>
 
-		<section>
+		<section class="tarjeta-restaurante">
 			<h2>Nuestro menú</h2>
-			<ul>
+			<ul class="lista-platos">
 				<li><a href="chuletas.html">Chuletas de ternera</a> - 18 €</li>
 				<li><a href="tortillapatatas.html">Tortilla de patatas</a> - 12 €</li>
 				<li><a href="gambones.html">Gambones</a> - 18 €</li>
 			</ul>
 		</section>
 
-		<section>
+		<section class="tarjeta-restaurante">
 			<h2>Horario y contacto</h2>
 			<p>De martes a domingo, de 13:00 a 23:00</p>
 			<a href="horario.html">Horario</a>
@@ -36,7 +43,7 @@
 		</section>
 	</main>
 
-	<footer>
+	<footer class="pie pie-restaurante">
 		<p>Delicias Pulido</p>
 		<p><a href="../index.html">Volver al inicio</a></p>
 	</footer>

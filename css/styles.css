@@ -1,9 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
 /* Restablece los elementos y prepara el diseño general. */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 /* Organiza la página y define sus colores y letra. */
-body { min-height: 100vh; display: flex; flex-direction: column; border-top: 3px solid rgb(75, 72, 62); background: rgb(241, 241, 241); color: rgb(35, 44, 54); font-family: Arial, Helvetica, sans-serif; }
+body { min-height: 100vh; display: flex; flex-direction: column; border-top: 3px solid rgb(75, 72, 62); background: rgb(241, 241, 241); color: rgb(35, 44, 54); font-family: 'Roboto', Arial, Helvetica, sans-serif; }
 /* Da a la cabecera y al pie un fondo amarillo claro. */
 .cabecera, .pie { padding: 0.65rem 1rem; background: rgb(235, 219, 164); text-align: center; }
+/* Renderiza el icono del restaurante con el tamaño relativo del texto. */
+.material-symbols-outlined { font-size: 1em; vertical-align: middle; }
 /* Aplica un degradado discreto al nombre del alumno. */
 #nombre-alumno { background: linear-gradient(90deg, oklch(38% 0.055 75), oklch(45% 0.065 82)); background-clip: text; font-size: 1.15rem; -webkit-text-fill-color: transparent; }
 /* Estiliza la navegación y ordena sus enlaces. */
@@ -12,8 +15,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; border-top: 3px
 .navegacion ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.25rem; list-style: none; }
 /* Da formato a los enlaces de navegación y del pie. */
 .navegacion a, .pie a { color: rgb(255, 255, 255); font-size: 0.8rem; text-decoration: none; }
-/* Subraya los enlaces al pasar el cursor o enfocarlos. */
-.navegacion a:hover, .navegacion a:focus-visible, .pie a:hover, .pie a:focus-visible { text-decoration: underline; }
+/* Mantiene los enlaces del menú sin subrayado al interactuar. */
+.navegacion a:hover, .navegacion a:focus-visible, .pie a:hover, .pie a:focus-visible { text-decoration: none; }
 /* Centra el contenido y deja espacio para el pie. */
 .contenido { width: min(90%, 43rem); flex: 1; margin: 1rem auto; }
 /* Presenta el contenido en una tarjeta blanca. */
@@ -73,7 +76,7 @@ th, td { border: 1px solid rgb(192, 181, 155); padding: 0.5rem 0.4rem; }
 /* Da al pie del horario un fondo amarillo claro. */
 .pie-horario { background: rgb(245, 222, 163); }
 /* Mantiene visible el enlace del pie. */
-.pie-horario a { color: rgb(0, 0, 180); text-decoration: underline; }
+.pie-horario a { color: rgb(0, 0, 180); text-decoration: none; }
 /* Reduce los márgenes en pantallas pequeñas. */
 @media (max-width: 600px) {
   /* Da más espacio al contenido en móviles. */
@@ -93,8 +96,8 @@ th, td { border: 1px solid rgb(192, 181, 155); padding: 0.5rem 0.4rem; }
 .navegacion-restaurante ul { gap: 0.5rem 1.25rem; }
 /* Mantiene visibles los enlaces de navegación. */
 .navegacion-restaurante a { color: rgb(255, 255, 255); text-decoration: none; }
-/* Subraya los enlaces del menú al interactuar con ellos. */
-.navegacion-restaurante a:hover, .navegacion-restaurante a:focus { text-decoration: underline; }
+/* Mantiene los enlaces del menú del restaurante sin subrayado. */
+.navegacion-restaurante a:hover, .navegacion-restaurante a:focus { text-decoration: none; }
 /* Centra el contenido del restaurante y limita su anchura. */
 .contenido-restaurante { width: 92%; max-width: 68rem; margin: 1.25rem auto; }
 /* Destaca los títulos de las páginas del restaurante. */
@@ -112,13 +115,19 @@ th, td { border: 1px solid rgb(192, 181, 155); padding: 0.5rem 0.4rem; }
 /* Separa la imagen de cada plato de su descripción. */
 .imagen-plato { max-width: 100%; margin-bottom: 1rem; }
 /* Distribuye las opciones del menú en una lista flexible. */
-.lista-platos { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; }
+.lista-platos { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style-type: square; }
 /* Presenta cada plato como una tarjeta breve. */
 .lista-platos li { flex: 1 1 13rem; padding: 0.7rem; border-radius: 0.3rem; background: rgb(245, 239, 222); }
 /* Permite desplazar la tabla del restaurante en pantallas estrechas. */
 .tarjeta-horario-restaurante { overflow-x: auto; }
 /* Resalta el título de la tabla del restaurante. */
 .pagina-restaurante table caption { padding: 0.3rem 0 0.6rem; color: rgb(63, 53, 34); }
+/* Marca las filas pares del horario con un color distinto a las impares. */
+.pagina-restaurante .tabla-horario-restaurante tbody tr:nth-child(even) { background: #f5efde; }
+/* Destaca la fila del horario del restaurante bajo el puntero. */
+.pagina-restaurante .tabla-horario-restaurante tbody tr:hover { background: oklch(91% 0.08 92); }
+/* Usa viñetas cuadradas en las listas no ordenadas del restaurante. */
+.pagina-restaurante ul { list-style-type: square; }
 /* Distingue los encabezados de las tablas del restaurante. */
 .pagina-restaurante table thead th, .pagina-restaurante table tbody th, .pagina-restaurante table tfoot th { background: rgb(245, 239, 222); }
 /* Enmarca los formularios propios del restaurante. */
@@ -135,7 +144,7 @@ th, td { border: 1px solid rgb(192, 181, 155); padding: 0.5rem 0.4rem; }
 .pagina-restaurante .ancho-completo { width: 100%; }
 /* Unifica el aspecto de los controles del restaurante. */
 /* Unifica el aspecto de los controles del restaurante. */
-.pagina-restaurante input, .pagina-restaurante select, .pagina-restaurante textarea { width: 100%; margin-top: 0.3rem; padding: 0.5rem; border: 1px solid rgb(166, 153, 123); border-radius: 0.2rem; font-family: Arial, Helvetica, sans-serif; font-size: 1rem; }
+.pagina-restaurante input, .pagina-restaurante select, .pagina-restaurante textarea { width: 100%; margin-top: 0.3rem; padding: 0.5rem; border: 1px solid rgb(166, 153, 123); border-radius: 0.2rem; font-family: 'Roboto', Arial, Helvetica, sans-serif; font-size: 1rem; }
 /* Da altura suficiente a las áreas de texto. */
 .pagina-restaurante textarea { height: 8rem; resize: vertical; }
 /* Alinea las acciones al final del formulario. */
